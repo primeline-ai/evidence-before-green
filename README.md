@@ -59,7 +59,7 @@ The cases are straight lines, so the areas can be worked out without any program
 
 ## What is planned next
 
-I want to test the idea on 12 numerical and statistical tasks, with code written by two AI models. The question is whether checks written from the requirements alone find faults that the model's own tests miss. This pilot depends on a grant application with no award yet. Nothing from it exists so far.
+I want to test the idea on 12 numerical and statistical tasks, with code written by two AI models. The question is whether tests written before the code exists catch wrong programs that an equal number of tests written after reading the code would miss. This pilot depends on a grant application with no award yet. Nothing from it exists so far.
 
 ## Files
 
