@@ -1,0 +1,32 @@
+name: demo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Files match their checksums
+        run: shasum -a 256 -c SHA256SUMS
+      - name: Run the demo
+        run: |
+          python3 --version
+          python3 run.py > "$RUNNER_TEMP/output.txt" || { cat "$RUNNER_TEMP/output.txt"; exit 1; }
+      - name: Output is exactly the expected one
+        run: diff -u run.log "$RUNNER_TEMP/output.txt"
+      - name: Records are exactly the expected ones
+        run: git diff --exit-code -- receipt.json index.html

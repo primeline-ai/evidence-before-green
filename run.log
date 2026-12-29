@@ -1,0 +1,13 @@
+python3 -I -B check.py seeded.py baseline exit 0 PASS
+[{"case": "Regular", "expected": 4, "observed": 4.0}]
+python3 -I -B check.py seeded.py reference exit 1 FAIL
+[{"case": "Regular", "expected": 4, "observed": 4.0}, {"case": "Irregular", "expected": 9, "observed": 5.0}, {"case": "Constant", "expected": 6, "observed": 2.0}]
+python3 -I -B check.py corrected.py reference exit 0 PASS
+[{"case": "Regular", "expected": 4, "observed": 4.0}, {"case": "Irregular", "expected": 9, "observed": 9.0}, {"case": "Constant", "expected": 6, "observed": 6.0}]
+Missing receipt UNVERIFIED missing receipt
+Truncated results UNVERIFIED incomplete or mismatched evidence
+Wrong candidate UNVERIFIED incomplete or mismatched evidence
+Stale pass after code swap UNVERIFIED input hash mismatch
+Missing fixture UNVERIFIED missing reference.json
+receipt.json SHA-256 f5fc4365525abe7f8c191a9007c67d389c0e598862a54f565ab3c648ea690b3c
+Demo reproduced. Open index.html offline.

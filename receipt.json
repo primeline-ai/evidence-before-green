@@ -1,0 +1,142 @@
+{
+  "controls": {
+    "Missing fixture": [
+      "UNVERIFIED",
+      "missing reference.json"
+    ],
+    "Missing receipt": [
+      "UNVERIFIED",
+      "missing receipt"
+    ],
+    "Stale pass after code swap": [
+      "UNVERIFIED",
+      "input hash mismatch"
+    ],
+    "Truncated results": [
+      "UNVERIFIED",
+      "incomplete or mismatched evidence"
+    ],
+    "Wrong candidate": [
+      "UNVERIFIED",
+      "incomplete or mismatched evidence"
+    ]
+  },
+  "hash": "SHA-256",
+  "records": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "check.py",
+        "seeded.py",
+        "baseline"
+      ],
+      "candidate": "seeded.py",
+      "exit": 0,
+      "results": [
+        {
+          "case": "Regular",
+          "expected": 4,
+          "observed": 4.0
+        }
+      ],
+      "scope": "baseline",
+      "sha256": {
+        "check.py": "6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e",
+        "corrected.py": "785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17",
+        "reference.json": "fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9",
+        "report.html": "3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467",
+        "run.py": "68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c",
+        "seeded.py": "01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3"
+      },
+      "stderr": "",
+      "stdout": "[{\"case\": \"Regular\", \"expected\": 4, \"observed\": 4.0}]\n",
+      "verdict": "PASS"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "check.py",
+        "seeded.py",
+        "reference"
+      ],
+      "candidate": "seeded.py",
+      "exit": 1,
+      "results": [
+        {
+          "case": "Regular",
+          "expected": 4,
+          "observed": 4.0
+        },
+        {
+          "case": "Irregular",
+          "expected": 9,
+          "observed": 5.0
+        },
+        {
+          "case": "Constant",
+          "expected": 6,
+          "observed": 2.0
+        }
+      ],
+      "scope": "reference",
+      "sha256": {
+        "check.py": "6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e",
+        "corrected.py": "785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17",
+        "reference.json": "fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9",
+        "report.html": "3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467",
+        "run.py": "68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c",
+        "seeded.py": "01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3"
+      },
+      "stderr": "",
+      "stdout": "[{\"case\": \"Regular\", \"expected\": 4, \"observed\": 4.0}, {\"case\": \"Irregular\", \"expected\": 9, \"observed\": 5.0}, {\"case\": \"Constant\", \"expected\": 6, \"observed\": 2.0}]\n",
+      "verdict": "FAIL"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "check.py",
+        "corrected.py",
+        "reference"
+      ],
+      "candidate": "corrected.py",
+      "exit": 0,
+      "results": [
+        {
+          "case": "Regular",
+          "expected": 4,
+          "observed": 4.0
+        },
+        {
+          "case": "Irregular",
+          "expected": 9,
+          "observed": 9.0
+        },
+        {
+          "case": "Constant",
+          "expected": 6,
+          "observed": 6.0
+        }
+      ],
+      "scope": "reference",
+      "sha256": {
+        "check.py": "6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e",
+        "corrected.py": "785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17",
+        "reference.json": "fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9",
+        "report.html": "3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467",
+        "run.py": "68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c",
+        "seeded.py": "01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3"
+      },
+      "stderr": "",
+      "stdout": "[{\"case\": \"Regular\", \"expected\": 4, \"observed\": 4.0}, {\"case\": \"Irregular\", \"expected\": 9, \"observed\": 9.0}, {\"case\": \"Constant\", \"expected\": 6, \"observed\": 6.0}]\n",
+      "verdict": "PASS"
+    }
+  ],
+  "release": "1.1",
+  "replay": "matched all three executed checks"
+}

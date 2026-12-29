@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this demo, please cite it as below."
+type: software
+title: "Evidence Before Green: a small offline demo (Area Check)"
+version: "1.1"
+authors:
+  - family-names: Lorenz
+    given-names: Robin
+repository-code: "https://github.com/primeline-ai/evidence-before-green"
+license:
+  - MIT
+  - CC-BY-4.0

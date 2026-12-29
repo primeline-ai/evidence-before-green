@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+<title>Area check v1.1 | An offline research software example</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#102941;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 4%}header,section{border-radius:16px;padding:24px 30px;margin-bottom:18px}
+header{background:#102941;color:white}small{color:#84ead7;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;margin:16px 0}p{margin:8px 0}
+section{background:white;border:1px solid #d3e0ea}h2{font-size:1.25rem;margin:0 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair div{border-radius:10px;padding:15px 20px;font-weight:650}.pair strong{display:block;font-size:1.8rem}.PASS{color:#006252;background:#def7ef}.FAIL{color:#982235;background:#ffebed}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #d5e2ea}td.PASS,td.FAIL{font-weight:bold}
+.scroll{overflow:auto}ul{padding-left:20px}li b{color:#865000}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.87em}
+summary{cursor:pointer;font-weight:bold;color:#006252}summary:focus-visible,.scroll:focus-visible{outline:3px solid #006252;outline-offset:2px}
+@media(max-width:680px){.pair{grid-template-columns:1fr}header,section{padding:18px}body{font-size:16px}main{padding:14px 3%}}
+</style>
+<main><header><small>AREA CHECK v1.1 &nbsp; / &nbsp; OFFLINE DEMO</small>
+<h1>A passing test can miss a wrong area.</h1>
+<p>Seeded synthetic defect · Concentration over time · No live AI generation</p></header>
+<section aria-label="Key result"><div class="pair">
+<div class="PASS">PASS · Regular baseline<strong>4 expected, 4 returned</strong>Time steps of 1 and 1</div>
+<div class="FAIL">FAIL · Same code, irregular times<strong>9 expected, 5 returned</strong>Time steps of 1 and 2</div></div>
+<p>The seeded code counts every interval as one time unit. On the longer interval it counts an area of 4 instead of 8. The corrected code uses the actual time gap.</p></section>
+<section><h2>Three checks against known areas</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table, scroll horizontally on small screens"><table>
+<thead><tr><th>Case</th><th>Time</th><th>Concentration</th><th>Reference</th><th>Seeded</th><th>Corrected</th></tr></thead>
+<tbody><tr><th scope="row">Regular</th><td>[0, 1, 2]</td><td>[0, 2, 4]</td><td>4</td><td class="PASS">4 PASS</td><td class="PASS">4 PASS</td></tr><tr><th scope="row">Irregular</th><td>[0, 1, 3]</td><td>[0, 2, 6]</td><td>9</td><td class="FAIL">5 FAIL</td><td class="PASS">9 PASS</td></tr><tr><th scope="row">Constant</th><td>[0, 3]</td><td>[2, 2]</td><td>6</td><td class="FAIL">2 FAIL</td><td class="PASS">6 PASS</td></tr></tbody></table></div>
+<p>For a straight line with concentration 2t, the area from zero to time T is T². The constant case is a rectangle of height 2 and width 3.</p></section>
+<section><h2>When evidence is insufficient</h2><ul><li>Missing receipt · <b>UNVERIFIED</b> (missing receipt)</li><li>Truncated results · <b>UNVERIFIED</b> (incomplete or mismatched evidence)</li><li>Wrong candidate · <b>UNVERIFIED</b> (incomplete or mismatched evidence)</li><li>Stale pass after code swap · <b>UNVERIFIED</b> (input hash mismatch)</li><li>Missing fixture · <b>UNVERIFIED</b> (missing reference.json)</li></ul>
+<p>Each verdict covers only the inputs tested. This preliminary example gives no general performance estimate or grant study result.</p></section>
+<section><h2>Reproduce the snapshot</h2><p>Run <code>python3 run.py</code> inside the extracted folder. Reload this page after a successful run. This static snapshot cannot detect later file changes.</p>
+<p>Receipt SHA-256 · Identifies bytes. It cannot authenticate the source.</p><code>f5fc4365525abe7f8c191a9007c67d389c0e598862a54f565ab3c648ea690b3c</code>
+<details><summary>Inspect commands, outputs and file hashes</summary><pre>{
+  &quot;controls&quot;: {
+    &quot;Missing fixture&quot;: [
+      &quot;UNVERIFIED&quot;,
+      &quot;missing reference.json&quot;
+    ],
+    &quot;Missing receipt&quot;: [
+      &quot;UNVERIFIED&quot;,
+      &quot;missing receipt&quot;
+    ],
+    &quot;Stale pass after code swap&quot;: [
+      &quot;UNVERIFIED&quot;,
+      &quot;input hash mismatch&quot;
+    ],
+    &quot;Truncated results&quot;: [
+      &quot;UNVERIFIED&quot;,
+      &quot;incomplete or mismatched evidence&quot;
+    ],
+    &quot;Wrong candidate&quot;: [
+      &quot;UNVERIFIED&quot;,
+      &quot;incomplete or mismatched evidence&quot;
+    ]
+  },
+  &quot;hash&quot;: &quot;SHA-256&quot;,
+  &quot;records&quot;: [
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;-I&quot;,
+        &quot;-B&quot;,
+        &quot;check.py&quot;,
+        &quot;seeded.py&quot;,
+        &quot;baseline&quot;
+      ],
+      &quot;candidate&quot;: &quot;seeded.py&quot;,
+      &quot;exit&quot;: 0,
+      &quot;results&quot;: [
+        {
+          &quot;case&quot;: &quot;Regular&quot;,
+          &quot;expected&quot;: 4,
+          &quot;observed&quot;: 4.0
+        }
+      ],
+      &quot;scope&quot;: &quot;baseline&quot;,
+      &quot;sha256&quot;: {
+        &quot;check.py&quot;: &quot;6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e&quot;,
+        &quot;corrected.py&quot;: &quot;785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17&quot;,
+        &quot;reference.json&quot;: &quot;fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9&quot;,
+        &quot;report.html&quot;: &quot;3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467&quot;,
+        &quot;run.py&quot;: &quot;68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c&quot;,
+        &quot;seeded.py&quot;: &quot;01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3&quot;
+      },
+      &quot;stderr&quot;: &quot;&quot;,
+      &quot;stdout&quot;: &quot;[{\&quot;case\&quot;: \&quot;Regular\&quot;, \&quot;expected\&quot;: 4, \&quot;observed\&quot;: 4.0}]\n&quot;,
+      &quot;verdict&quot;: &quot;PASS&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;-I&quot;,
+        &quot;-B&quot;,
+        &quot;check.py&quot;,
+        &quot;seeded.py&quot;,
+        &quot;reference&quot;
+      ],
+      &quot;candidate&quot;: &quot;seeded.py&quot;,
+      &quot;exit&quot;: 1,
+      &quot;results&quot;: [
+        {
+          &quot;case&quot;: &quot;Regular&quot;,
+          &quot;expected&quot;: 4,
+          &quot;observed&quot;: 4.0
+        },
+        {
+          &quot;case&quot;: &quot;Irregular&quot;,
+          &quot;expected&quot;: 9,
+          &quot;observed&quot;: 5.0
+        },
+        {
+          &quot;case&quot;: &quot;Constant&quot;,
+          &quot;expected&quot;: 6,
+          &quot;observed&quot;: 2.0
+        }
+      ],
+      &quot;scope&quot;: &quot;reference&quot;,
+      &quot;sha256&quot;: {
+        &quot;check.py&quot;: &quot;6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e&quot;,
+        &quot;corrected.py&quot;: &quot;785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17&quot;,
+        &quot;reference.json&quot;: &quot;fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9&quot;,
+        &quot;report.html&quot;: &quot;3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467&quot;,
+        &quot;run.py&quot;: &quot;68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c&quot;,
+        &quot;seeded.py&quot;: &quot;01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3&quot;
+      },
+      &quot;stderr&quot;: &quot;&quot;,
+      &quot;stdout&quot;: &quot;[{\&quot;case\&quot;: \&quot;Regular\&quot;, \&quot;expected\&quot;: 4, \&quot;observed\&quot;: 4.0}, {\&quot;case\&quot;: \&quot;Irregular\&quot;, \&quot;expected\&quot;: 9, \&quot;observed\&quot;: 5.0}, {\&quot;case\&quot;: \&quot;Constant\&quot;, \&quot;expected\&quot;: 6, \&quot;observed\&quot;: 2.0}]\n&quot;,
+      &quot;verdict&quot;: &quot;FAIL&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;python3&quot;,
+        &quot;-I&quot;,
+        &quot;-B&quot;,
+        &quot;check.py&quot;,
+        &quot;corrected.py&quot;,
+        &quot;reference&quot;
+      ],
+      &quot;candidate&quot;: &quot;corrected.py&quot;,
+      &quot;exit&quot;: 0,
+      &quot;results&quot;: [
+        {
+          &quot;case&quot;: &quot;Regular&quot;,
+          &quot;expected&quot;: 4,
+          &quot;observed&quot;: 4.0
+        },
+        {
+          &quot;case&quot;: &quot;Irregular&quot;,
+          &quot;expected&quot;: 9,
+          &quot;observed&quot;: 9.0
+        },
+        {
+          &quot;case&quot;: &quot;Constant&quot;,
+          &quot;expected&quot;: 6,
+          &quot;observed&quot;: 6.0
+        }
+      ],
+      &quot;scope&quot;: &quot;reference&quot;,
+      &quot;sha256&quot;: {
+        &quot;check.py&quot;: &quot;6b5b9c6beafc63cd96e1a471ab932ada4f0b7ec836dac561ddca3d33f51a8c1e&quot;,
+        &quot;corrected.py&quot;: &quot;785d453fb3df82a139ff9a29b872db1205c91f639fc0e0f0745fa2ae85a4ba17&quot;,
+        &quot;reference.json&quot;: &quot;fdd18d4e11e2b6d9889d20fe87f115ca323fc550304b17204b2959f0de5873f9&quot;,
+        &quot;report.html&quot;: &quot;3d5a916ea0f8f9d346a890d1ea8444fde40c6b0f3f99d8894a5f4edd8d899467&quot;,
+        &quot;run.py&quot;: &quot;68762fd710125faa39d0d864d8675d7080581214a71389a29c00d6d92b02f35c&quot;,
+        &quot;seeded.py&quot;: &quot;01f9cec3489feffb27cf4164a6737b92e2d6c9414ba1b2ba23614f7d8a9546e3&quot;
+      },
+      &quot;stderr&quot;: &quot;&quot;,
+      &quot;stdout&quot;: &quot;[{\&quot;case\&quot;: \&quot;Regular\&quot;, \&quot;expected\&quot;: 4, \&quot;observed\&quot;: 4.0}, {\&quot;case\&quot;: \&quot;Irregular\&quot;, \&quot;expected\&quot;: 9, \&quot;observed\&quot;: 9.0}, {\&quot;case\&quot;: \&quot;Constant\&quot;, \&quot;expected\&quot;: 6, \&quot;observed\&quot;: 6.0}]\n&quot;,
+      &quot;verdict&quot;: &quot;PASS&quot;
+    }
+  ],
+  &quot;release&quot;: &quot;1.1&quot;,
+  &quot;replay&quot;: &quot;matched all three executed checks&quot;
+}
+</pre></details></section></main></html>
